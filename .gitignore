@@ -1,0 +1,7 @@
+*.zip
+wordpress/*.zip
+manager/*.zip
+manager/images/
+wordpress/
+oldbackupdesign/
+.well-known/

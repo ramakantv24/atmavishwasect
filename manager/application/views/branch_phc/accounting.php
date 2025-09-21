@@ -1,0 +1,214 @@
+<style>
+    .main-body {
+        padding: 15px;
+    }
+
+    .card {
+        box-shadow: 0 1px 3px 0 rgba(0, 0, 0, .1), 0 1px 2px 0 rgba(0, 0, 0, .06);
+    }
+
+    .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        border: 0 solid rgba(0, 0, 0, .125);
+        border-radius: .25rem;
+    }
+
+    .card-body {
+        flex: 1 1 auto;
+        min-height: 1px;
+        padding: 1rem;
+    }
+
+    .gutters-sm {
+        margin-right: -8px;
+        margin-left: -8px;
+    }
+
+    .gutters-sm>.col,
+    .gutters-sm>[class*=col-] {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .mb-3,
+    .my-3 {
+        margin-bottom: 1rem !important;
+    }
+
+    .bg-gray-300 {
+        background-color: #e2e8f0;
+    }
+
+    .h-100 {
+        height: 100% !important;
+    }
+
+    .shadow-none {
+        box-shadow: none !important;
+    }
+
+    .form-control {
+        margin-bottom: 10px;
+    }
+</style>
+<div class="content-wrapper">
+    <div class="main-body">
+
+
+        <div class="row gutters-sm">
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-column align-items-center text-center">
+                            <img src="<?php echo base_url() . "images/members/" . $userInfo->image_url; ?>" alt="" class="rounded-circle" width="150">
+                            <div class="mt-3">
+                                <h4><?php echo $userInfo->name; ?></h4>
+                                <p class="text-secondary mb-1"></p>
+                                <p class="text-muted font-size-sm"><?php echo $userInfo->address; ?></p>
+                                <button class="btn btn-primary text-uppercase"><?php echo $userInfo->card_number; ?></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-3">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                            <strong>AGE:</strong> <?php echo $userInfo->age ?>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                            <strong>PHONE:</strong> <?php echo $userInfo->mobile ?>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                            <strong>CARD VALIDATY DATE:</strong> <?php echo date("d-M-Y", strtotime($userInfo->date_of_expiry)) ?>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                            <strong>RATION/ADHAAR/BIRTH NO:</strong> <?php echo $userInfo->adhaar_number ?>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap">
+                            <strong>TOTAL FAMILY MEMBERS:</strong> <?php echo $userInfo->family_members ?>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <table class="table table-hover">
+                            <tr>
+                                <th width="2%">S.No</th>
+                                <th width="10%">Image</th>
+                                <th width="8%">Cheque No</th>
+                                <th width="10%">Cheque Date</th>
+                                <th width="8%">Amount</th>
+                                <th width="10%">Issue Date</th>
+                            </tr>
+                            <?php
+                            if (!empty($userRecords)) {
+                                foreach ($userRecords as $record) {
+
+                            ?>
+                                    <tr>
+
+                                        <td><?php echo  $record->id; ?></td>
+                                        <td>
+                                            <a href="<?php echo base_url() . "images/cheques/" . $record->cheque_image_url; ?>" target="_blank">
+                                                <img style="width: 100%;" src="<?php echo base_url() . "images/cheques/" . $record->cheque_image_url; ?>" alt="">
+                                            </a>
+                                        </td>
+                                        <td><?php echo  $record->cheque_no; ?></td>
+                                        <td><?php echo  date("d-M-Y", strtotime($record->check_date)); ?></td>
+                                        <td><?php echo  $record->amount; ?></td>
+                                        <td><?php echo  date("d-M-Y", strtotime($record->issue_date)); ?></td>
+                                    </tr>
+                            <?php
+                                }
+                            } else {
+                                echo '<tr><td colspan="5">NO RECORDS FOUND</td></tr>';
+                            }
+                            ?>
+                        </table>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 text-right">
+                        <div class="form-group">
+                            <a class="btn btn-primary" href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-plus"></i> Add New</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="myModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="accountingForm" enctype="multipart/form-data" action="<?php echo site_url('accounting/save') ?>" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title">ACCOUNTING MEMBER<button type="button" class="close" data-dismiss="modal">&times;</button></h5>
+
+                </div>
+                <div class="modal-body">
+                    <p>Enter cheque related information to generate payment for member.</p>
+                    <input type="hidden" name="member_id" value="<?php echo $userInfo->id ?>">
+                    <input type="hidden" name="card_number" value="<?php echo $cardNumber ?>">
+                    <label for="cheque_no">Cheque No</label>
+                    <input type="text" class="form-control required" value="" id="cheque_no" name="cheque_no" maxlength="128">
+
+                    <label for="cheque_date">Cheque Date</label>
+                    <input autocomplete="off" placeholder="select date" data-date-format='yyyy-mm-dd' name="chequeDate" id="chequeDate" type="text" class="form-control datepicker" value="">
+
+                    <label for="cheque_image">Cheque Image</label>
+                    <input type="file" class="form-control required" id="cheque_image" name="cheque_image" discount="20">
+
+
+                    <label for="amount">Amount</label>
+                    <input type="text" class="form-control required" value="" id="amount" name="amount" maxlength="128">
+
+                    <label for="cheque_date">Issue Date</label>
+                    <input autocomplete="off" placeholder="select date" data-date-format='yyyy-mm-dd' name="chequeIssueDate" id="chequeIssueDate" type="text" class="form-control datepicker" value="">
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="submit" id="btnRenewSubmit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    jQuery(document).ready(function(e) {
+        $('#accountingForm').on('submit', (function(e) {
+            e.preventDefault();
+            var formData = new FormData(this);
+
+            $.ajax({
+                type: $(this).attr('method'),
+                url: $(this).attr('action'),
+                enctype: 'multipart/form-data',
+                data: formData,
+                dataType: 'json',
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: function(res) {
+                    if (res.status) {
+                        alert("record is saved.");
+                        window.location.reload();
+                    }
+                },
+                error: function(data) {}
+            });
+        }));
+    });
+</script>

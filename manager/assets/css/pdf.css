@@ -1,0 +1,93 @@
+.top-head {
+    background-color: #d95a26;
+    color: #fff;
+    font-weight: 500;
+	padding: 10px 0px;
+}
+.top-head p {
+    margin: 0px;
+}
+.main-head {
+    background-color: #d95a26;
+}
+.lg_mn {
+    height: 173px;
+}
+.fst-hd {
+    font-weight: 500;
+    font-size: 30px;
+    color: #f7ec1f;
+}
+.snd-head {
+    font-weight: 500;
+    font-size: 29px;
+    color: #201e5a;
+}
+.thrd-hd {
+    font-size: 18px;
+    color: #f7ec1f;
+}
+.frt-head {
+    font-size: 17px;
+    color: #fff;
+}
+.phc-hd {
+    width: calc(100% - 420px);
+    margin: 0 auto;
+    background-color: #fff;
+    color: #6b0d0e;
+    border: 1px solid #6b0d0e;
+    padding: 0px 0px 5px;
+}
+.avatar {
+    height: 180px;
+}
+.info-sec {
+    padding: 30px 0px;
+}
+.tbl-sec {
+    background-color: #0a783d;
+	padding: 6px 0px;
+}
+th {
+    border: 1px solid #fff200;
+}
+td {
+    border: 1px solid #fff200;
+}
+#example th {
+    color: #fff200;
+    font-weight: 400;
+	text-align: center;
+}
+#example td  {
+	color: #fff200;
+	text-align: center;
+}
+.reg-nub {
+    text-align: right;
+}
+.prf-pic {
+    height: 335px;
+    text-align: right;
+}
+.ava_prf {
+    text-align: right;
+}
+
+
+
+@media (max-width:991px) {
+	h2.phc-hd {
+    width: 100%;
+}
+	.reg-nub {
+    text-align: center;
+}
+.help-nub {
+    text-align: center;
+}
+.ava_prf {
+    text-align: center;
+}
+}
